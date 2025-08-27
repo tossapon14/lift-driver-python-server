@@ -1,0 +1,146 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    UploadConfig
+{% endblock %}
+{% block tail %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-uploadpri.js') }}"></script>
+    <script src="static/wgcomm/js/table-data.js"></script>
+{% endblock %}
+{% block tail_min %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-uploadpri.min.js') }}"></script>
+    <script src="static/wgcomm/js/table-data.min.js"></script>
+{% endblock %}
+
+{% block main_content %}
+
+    <!--app-content open-->
+    <div class="app-content main-content mt-0" id="allpage">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">UploadConfig</h1>
+                    </div>
+                    <div class="ms-auto pageheader-btn">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">Console</li>
+                            <li class="breadcrumb-item"><a href="javascript:void(0);">UploadConfig</a></li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!--ROW OPENED-->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row gutters-xs">
+                                    <div class="col-auto">
+                                        <button href="#"
+                                                class="btn btn-primary" id="btnuploadpriselected"
+                                                data-id="UploadConfig"
+                                                data-name="UploadConfig"
+                                                data-url="/console_uploadpri_selected">
+                                            <i class="fe fe-plus-square"></i>UploadConfig
+                                        </button>
+                                    </div>
+                                    <div class="col-auto">
+                                        <label class="custom-control custom-checkbox no-taskEnd-checkbox-container">
+                                            <input type="checkbox" class="custom-control-input" id="f_EnabledBaseConfig"
+                                                   name="f_EnabledBaseConfig"
+                                                   value="1" checked>
+                                            <span class="custom-control-label">Basic Configuration</span>
+                                        </label>
+                                    </div>
+                                    <div class="col-auto">
+                                        <label class="custom-control custom-checkbox no-taskEnd-checkbox-container">
+                                            <input type="checkbox" class="custom-control-input" id="f_EnabledUserPri"
+                                                   name="f_EnabledUserPri"
+                                                   value="1" checked>
+                                            <span class="custom-control-label">User Access Privilege</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                <p class="card-text text-warning" id="opSelectedResultInfo" hidden>
+                                </p>
+
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 col-xl-12">
+                        <div class="col-md-12">
+                            <div class="card">
+                        <div id="calendar2" class="fc fc-media-screen fc-direction-ltr fc-theme-standard">
+                            <div class="card-body">
+                                 <div class="fc-view-harness fc-view-harness-active" style="height: 500px;">
+                                    <div class="fc-list  fc-list-sticky fc-listMonth-view fc-view">
+                                    <div class="fc-scroller fc-scroller-liquid"  id="logscroll" style="overflow: hidden auto;">
+                                <div class="table-responsive">
+                                            <table class="table table-bordered text-nowrap border-bottom wp-100  active-tb"
+                                               id="responsive-datatableDoor">
+                                            <thead class="table-head">
+                                            <tr>
+                                                <th class="bg-transparent border-bottom-0 no-btn"
+                                                    style="max-width: 4px">
+                                                    <div class="custom-checkbox custom-control">
+                                                        <input type="checkbox" data-bs-checkboxes="mygroup"
+                                                               class="custom-control-input" id="chkalldoor">
+                                                        <label for="chkalldoor" class="custom-control-label"></label>
+                                                    </div>
+                                                </th>
+                                                <th class="bg-transparent border-bottom-0" style="width: 20%">Door</th>
+                                                <th class="bg-transparent border-bottom-0">Information</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody class="table-body">
+                                            {% for con in objlistDoor %}
+                                                <tr>
+                                                    <td id="rwchk{{ con.f_DoorID }}">
+                                                        <div class="d-flex align-items-stretch">
+                                                            <div class="custom-checkbox custom-control">
+                                                                <input type="checkbox" data-bs-checkboxes="mygroup"
+                                                                       class="custom-control-input call-checkbox"
+                                                                       id="ckd{{ con.f_DoorID }}">
+                                                                <label for="ckd{{ con.f_DoorID }}"
+                                                                       class="custom-control-label"></label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start">{{ con.f_DoorName }}</td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start"
+                                                        id="info{{ con.f_DoorID }}">
+                                                    </td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+</div></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!--ROW CLOSED-->
+
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}

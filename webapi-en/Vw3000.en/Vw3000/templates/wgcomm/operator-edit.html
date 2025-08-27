@@ -1,0 +1,113 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    Edit操作员
+{% endblock %}
+{% block tail %}
+    <script src="static/wgcomm/js/datepicker.js"></script>
+    <script src="static/wgcomm/js/wgdatepicker.js"></script>
+{% endblock %}
+{% block tail_min %}
+    <script src="static/wgcomm/js/datepicker.min.js"></script>
+    <script src="static/wgcomm/js/wgdatepicker.min.js"></script>
+{% endblock %}
+{% block main_content %}
+    <!--app-content open-->
+    <div class="app-content main-content mt-0">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Edit操作员</h1>
+                    </div>
+{#                    <div class="ms-auto pageheader-btn">#}
+{#                        <ol class="breadcrumb">#}
+{#                            <li class="breadcrumb-item">Configuration</li>#}
+{#                            <li class="breadcrumb-item"><a href="javascript:void(0);">User</a></li>#}
+{#                            <li class="breadcrumb-item active" aria-current="page">Edit</li>#}
+{#                        </ol>#}
+{#                    </div>#}
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!--ROW OPENED-->
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="card">
+                            <form action="{{ url_for('wgcomm.web_operator_edit') }}" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {{ wgform._csrf }}
+                                <div class="card-header border-bottom">
+                                    <h4 class="mb-0">操作员: {{ g.user.f_OperatorName }}</h4>
+                                </div>
+                                <div class="card-body">
+{#                                    <input type="hidden" name="f_ConsumerID" value="{{ wgform.f_ConsumerID.data }}">#}
+{#                                    <div class="form-group">#}
+{#                                        {{ wgform.f_OperatorPwdOld.label }}#}
+{#                                        {{ wgform.f_OperatorPwdOld( class="form-control") }}#}
+{#                                    </div>#}
+
+                                    <div class="form-group">
+                                        {{ wgform.f_OperatorName4Edit.label }}
+                                        {{ wgform.f_OperatorName4Edit( class="form-control") }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ wgform.f_OperatorName4EditConfirm.label }}
+                                        {{ wgform.f_OperatorName4EditConfirm( class="form-control") }}
+                                    </div>
+                                    <div class="form-group">
+                                         {{ wgform.f_OperatorPwdOld.label }}
+                                        <input type="password" class="form-control" id="f_OperatorPwdOld" name="f_OperatorPwdOld" value="{{ wgform.f_OperatorPwdOld.data }}">
+                                    </div>
+                                    <div class="form-group">
+                                        {{ wgform.f_OperatorPwd.label }}
+{#                                        {{ wgform.f_OperatorPwd( class="form-control") }}#}
+                                        <input type="password" class="form-control" id="f_OperatorPwd" name="f_OperatorPwd" value="{{ wgform.f_OperatorPwd.data }}">
+                                    </div>
+                                    <div class="form-group">
+                                        {{ wgform.f_OperatorPwdConfirm.label }}
+{#                                        {{ wgform.f_OperatorPwdConfirm( class="form-control") }}#}
+                                        <input type="password" class="form-control" id="f_OperatorPwdConfirm" name="f_OperatorPwdConfirm" value="{{ wgform.f_OperatorPwdConfirm.data }}">
+                                    </div>
+                                    <div class="form-group">
+                                        <label>*Password要求: 长度不少于8位; 至少包含英文字母,数字,特殊符号中的两种混合.</label>
+                                    </div>
+                                </div>
+
+
+                                <div class="row p-5">
+                                    <div class="btn-list text-end">
+                                        <button id="submitcancel" name="submitcancel" class="btn btn-outline-danger"
+                                                type="submit" value="Cancel">
+                                            <i class="fe fe-x-circle"></i>
+                                            Cancel
+                                        </button>
+                                        <button id="submitsave" name="submitsave" class="btn btn-primary" type="submit"
+                                                value="Save">
+                                            <i class="fe fe-check-circle"></i>
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!--ROW CLOSED-->
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}

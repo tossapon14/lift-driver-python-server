@@ -1,0 +1,45 @@
+2025-03-14 10:04:33,077:1001CloudServer V8.241125
+2025-03-14 10:04:33,078:OS: linux
+2025-03-14 10:04:33,078:Starting...
+2025-03-14 10:04:33,078:2021-02-04  start 1001CloudServer IP: [0.0.0.0:61005  udp]
+2025-03-14 10:04:33,078:1001CloudServer V8.241125 2021-02-04 start 1001CloudServerEnglish IP: [0.0.0.0:61005  udp]
+2025-03-14 10:04:33,078:2025-03-14 10:04:33: 0.0.0.0 61005 [Errno 98] Address already in use
+
+2025-03-14 10:04:33,078:Check if already started 1001CloudServer...
+2025-03-14 10:04:33,078:2025-03-14 10:04:33: 0.0.0.0 61005 [Errno 98] Address already in use
+
+2025-03-14 10:04:33,078:check communication port not occupied...
+2025-03-14 10:08:50,318:1001CloudServer V8.241125
+2025-03-14 10:08:50,318:OS: linux
+2025-03-14 10:08:50,319:Starting...
+2025-03-14 10:08:50,319:2021-02-04  start 1001CloudServer IP: [0.0.0.0:61005  udp]
+2025-03-14 10:08:50,319:1001CloudServer V8.241125 2021-02-04 start 1001CloudServerEnglish IP: [0.0.0.0:61005  udp]
+2025-03-14 10:08:50,322:2021-09-19  start 1001CloudServer IP: [0.0.0.0:61005  tcp]
+2025-03-14 10:08:50,322:2021-09-19  start 1001CloudServer IP: [0.0.0.0:61005  tcp]
+2025-03-14 10:08:50,329:2021-02-22 support json-rpc HTTP: [0.0.0.0:61080]
+2025-03-14 10:08:50,329:2021-02-22 support json-rpc HTTP: [0.0.0.0:61080]
+2025-03-14 10:08:50,330:2022-06-11 websocket: ws://0.0.0.0:61081
+2025-03-14 10:08:50,337:Broadcast Server : ['192.168.1.100', '192.168.50.65'] [IPv4Address(type='UDP', host='192.168.1.100', port=39925), IPv4Address(type='UDP', host='192.168.50.65', port=43820)]
+2025-03-14 10:08:50,340:2024-06-24 Add: auto reboot this application if all controllers' communication failed
+2025-03-14 10:08:50,340:2024-07-17 Edit: support remote open for Elevator
+2025-03-14 10:08:50,340:2024-07-20 Edit: Support 4G Controller(by setting supportNXP4G = 1)
+2025-03-14 10:08:50,340:2024-07-27 Edit: 4G/WIFI supportNXP4G=1
+2025-03-14 10:08:50,340:2024-07-27 Edit: Display 4G or WIFI mode
+2025-03-14 10:08:50,340:2024-07-27 Edit: Download Swipes
+2025-03-14 10:08:50,340:2024-08-26 Add: linux Service Support
+2025-03-14 10:08:50,340:
+!!!!!!!!!                    Notice                  !!!!!!!!!
+  Allow the followed port 
+################################################################
+#     UDP: 61005                                               #   
+#     TCP: 61005, 61080, 61081, 61085, 1883                    #
+################################################################
+
+2025-03-14 10:08:50,340:2025-03-14 10:08:50 <twisted.internet.epollreactor.EPollReactor object at 0x7801dc642850>
+2025-03-14 10:08:50,340:2025-03-14 10:08:50 <twisted.internet.epollreactor.EPollReactor object at 0x7801dc642850>
+2025-03-14 10:08:50,340:2025-03-14 10:08:50 Monitoring...
+2025-03-14 10:08:50,340:2025-03-14 10:08:50 Monitoring...
+2025-03-14 10:09:50,338:Broadcast Server Err1105 2025-03-14 10:09:50: [Errno 101] Network is unreachable from IPv4Address(type='UDP', host='192.168.50.65', port=43820)
+2025-03-14 10:09:50,348:checkNetChanged--New
+2025-03-14 10:09:50,349:['192.168.1.100', '172.32.0.67']
+2025-03-14 10:09:50,350:Broadcast Server : ['192.168.1.100', '172.32.0.67'] [IPv4Address(type='UDP', host='192.168.1.100', port=39925), IPv4Address(type='UDP', host='172.32.0.67', port=48762)]

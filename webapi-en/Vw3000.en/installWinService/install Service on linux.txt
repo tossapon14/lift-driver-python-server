@@ -1,0 +1,11 @@
+ ..\Vw3000 [ python3.8]
+install command:
+sudo python3 install_linux_service.py
+
+uninstall :
+sudo python3 uninstall_linux_service.py
+
+
+
+
+

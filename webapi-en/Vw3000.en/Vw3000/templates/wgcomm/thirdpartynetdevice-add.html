@@ -1,0 +1,105 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    Add Controller
+{% endblock %}
+{% block tail %}
+{#    <script src="{{ url_for('static',filename='wgcomm/js/thirdpartynetdevice-add.js') }}"></script>#}
+{% endblock %}
+{% block tail_min %}
+{#    <script src="{{ url_for('static',filename='wgcomm/js/thirdpartynetdevice-add.min.js') }}"></script>#}
+{% endblock %}
+{% block main_content %}
+    <!--app-content open-->
+    <div class="app-content main-content mt-0">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">AddFace Device</h1>
+                    </div>
+                    <div class="ms-auto pageheader-btn">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">Configuration</li>
+                            <li class="breadcrumb-item"><a href="javascript:void(0);">Face Device</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Add</li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!--ROW OPENED-->
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="card">
+                            <form action="{{ url_for('wgcomm_face.web_thirdpartynetdevice_add') }}" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {{ wgform._csrf }}
+
+                                <div class="card-header border-bottom">
+                                    <h4 class="mb-0">Face Device Information</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        {{ wgform.f_DeviceName.label }}
+                                        {{ wgform.f_DeviceName( class="form-control") }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ wgform.f_DeviceIP.label }}
+                                        {{ wgform.f_DeviceIP( class="form-control") }}
+                                    </div>
+{#                                    <div class="form-group">#}
+{#                                        {{ wgform.f_ReaderID.label }}#}
+{#                                        <select class="form-control  form-select  text-dark" id="f_ReaderID"#}
+{#                                                name="f_ReaderID">#}
+{#                                            <option value="0" selected>---</option>#}
+{#                                            {% for reader in readers %}#}
+{#                                                <option value="{{ reader.f_ReaderID }}">{{ reader.f_ReaderName }}</option>#}
+{#                                            {% endfor %}#}
+{#                                        </select>#}
+{#                                    </div>#}
+                                </div>
+
+
+                                <div class="row p-5">
+                                    <div class="btn-list text-end">
+                                        <button id="submitcancel" name="submitcancel" class="btn btn-outline-danger"
+                                                type="submit" value="Cancel">
+                                            <i class="fe fe-x-circle"></i>
+                                            Cancel
+                                        </button>
+                                        <button id="submitsave" name="submitsave" class="btn btn-primary" type="submit"
+                                                value="Save">
+                                            <i class="fe fe-check-circle"></i>
+                                            Save
+                                        </button>
+{#                                        <button id="submitsave" name="submitsaveandadd" class="btn btn-primary"#}
+{#                                                type="submit" value="Save And Continue">#}
+{#                                            <i class="fe fe-check-square"></i>#}
+{#                                            Save And Continue#}
+{#                                        </button>#}
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!--ROW CLOSED-->
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}

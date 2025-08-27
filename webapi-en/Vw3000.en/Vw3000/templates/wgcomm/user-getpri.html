@@ -1,0 +1,135 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    UserAccess Privilege查询
+{% endblock %}
+{% block tail %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-getswipe.js') }}"></script>
+    <script src="static/wgcomm/js/table-data.js"></script>
+{% endblock %}
+{% block tail_min %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-getswipe.min.js') }}"></script>
+    <script src="static/wgcomm/js/table-data.min.js"></script>
+{% endblock %}
+
+{% block main_content %}
+
+    <!--app-content open-->
+    <div class="app-content main-content mt-0" id="allpage">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Query Access Privilege</h1>
+                    </div>
+                    <div class="ms-auto pageheader-btn">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">Configuration</li>
+                            <li class="breadcrumb-item">User</li>
+                            <li class="breadcrumb-item"><a href="javascript:void(0);">Query Access Privilege</a></li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!--ROW OPENED-->
+                <div class="row">
+                    <div class="col-md-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <p class="card-text">
+                                    User Name: {{ username }}
+                                    {% if cardNO>0 %}
+                                        &nbsp;&nbsp;&nbsp;&nbsp;Card NO: {{ cardNO }}
+                                    {% endif %}
+                                    {% if syncinfo %}
+                                        &nbsp;&nbsp;&nbsp;&nbsp;{{ syncinfo }}
+                                    {% endif %}
+                                </p>
+                                {#                                <button href="#"#}
+                                {#                                        class="btn btn-primary" id="btnswipe_getselected"#}
+                                {#                                        data-id="UserAccess Privileges查询"#}
+                                {#                                        data-name="UserAccess Privileges查询"#}
+                                {#                                        data-url="/console_swipe_getselected">#}
+                                {#                                    <i class="fe fe-plus-square"></i>UserAccess Privileges查询#}
+                                {#                                </button>#}
+                                <p class="card-text text-warning" id="opSelectedResultInfo" hidden>
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg-12 col-xl-12">
+                        <div class="col-md-12">
+                            <div class="card">
+                                <div class="card-body tasks-table-container">
+                                    <div class="table-responsive">
+                                        <table id="basic-datatable"
+                                               class="table editable-table table-nowrap table-bordered  wp-100 active-tb">
+                                            <thead class="table-head">
+                                            <tr>
+                                                <th class="bg-transparent border-bottom-0 no-btn"
+                                                    style="max-width: 4px">
+                                                    <div class="custom-checkbox custom-control">
+                                                        <input type="checkbox" data-bs-checkboxes="mygroup"
+                                                               class="custom-control-input" id="chkalldoor">
+                                                        <label for="chkalldoor" class="custom-control-label"></label>
+                                                    </div>
+                                                </th>
+                                                <th class="bg-transparent border-bottom-0">Door</th>
+                                                <th class="bg-transparent border-bottom-0">Time Profile In System Configuration</th>
+                                                <th class="bg-transparent border-bottom-0">In Controllers</th>
+                                                <th class="bg-transparent border-bottom-0">Description</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody class="table-body">
+                                            {% for con in objlistDoor %}
+                                                <tr>
+                                                    <td id="rwchk{{ con.f_DoorID }}">
+                                                        <div class="d-flex align-items-stretch">
+                                                            <div class="custom-checkbox custom-control">
+                                                                <input type="checkbox" data-bs-checkboxes="mygroup"
+                                                                       class="custom-control-input call-checkbox"
+                                                                       id="ckd{{ con.f_DoorID }}">
+                                                                <label for="ckd{{ con.f_DoorID }}"
+                                                                       class="custom-control-label"></label>
+                                                            </div>
+                                                        </div>
+                                                    </td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start">{{ con.f_DoorName }}</td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start"
+                                                        id="info{{ con.f_DoorID }}">
+                                                        {{ con.f_ControlSegID }}</td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start">
+                                                        {{ con.f_infactSegID }}</td>
+                                                    <td class="text-muted fs-15 fw-semibold text-start">
+                                                        {{ con.f_compare }}</td>
+                                                </tr>
+                                            {% endfor %}
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!--ROW CLOSED-->
+
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}

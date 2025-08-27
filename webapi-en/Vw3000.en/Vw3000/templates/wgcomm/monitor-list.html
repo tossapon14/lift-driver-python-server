@@ -1,0 +1,145 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    总控制台
+{% endblock %}
+
+{% block tail %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-realtimemonitor.js') }}"></script>
+{% endblock %}
+{% block tail_min %}
+    <script src="{{ url_for('static',filename='wgcomm/js/console-realtimemonitor.min.js') }}"></script>
+{% endblock %}
+{% block main_content %}
+    <!--app-content open-->
+    <div class="app-content main-content mt-0">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">实时监控</h1>
+                    </div>
+                    <div class="ms-auto pageheader-btn">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">总控制台</li>
+                            <li class="breadcrumb-item">实时监控</li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!-- row -->
+                <div class="row">
+                    <input type="hidden" name="wgserver1001" id="wgserver1001"  value="{{ wgserver1001 }}">
+                    <!--ROW OPENED-->
+                    <div class="col-lg-8 col-xl-9">
+                        <div class="row">
+                            <div class="col-xl-2 col-md-4 col-sm-6">
+                                <div class="card p-0 ">
+                                    <div class="d-flex align-items-center px-3 pt-3">
+                                        <div class="float-end ms-auto" id="sssop">
+                                            <label class="text-danger" id="recordcount"></label>
+                                            <a href="#" class="option-dots" data-bs-toggle="dropdown"
+                                               aria-haspopup="true"
+                                               aria-expanded="false"><i class="fe fe-more-vertical"></i></a>
+                                            <div class="dropdown-menu dropdown-menu-start folder-options">
+                                                <button href="#" class="dropdown-item active-btndetail" id="btnQuery10"
+                                                ><i class="typcn typcn-spanner">最近八条</i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row" id="loginfo" hidden="hidden">
+                            {% for i in (1,2,3,4,5,6,7,8) %}
+                                <div class="col-xl-3 col-md-3 col-sm-3">
+                                    <div class="card p-0 ">
+                                        <div class='d-flex align-items-center px-3 pt-3'>
+                                            <div class='float-end ms-auto'>
+                                                <div class='card-body pt-0 text-start'>
+                                                    <div style='padding-top: 8px'>
+                                                    </div>
+                                                    <span id='divInfolog{{ i }}'></span>
+                                                                                     {% if  g.extfunc5678_photo  %}
+                                                    <a href="#"><img id ='img{{ i }}' src="" class="w-100" alt=""></a>
+                                {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="row">
+                            {% for con in objlist %}
+                                <div class="col-xl-2 col-md-4 col-sm-6">
+                                    <div class="card p-0 ">
+                                        <div class="d-flex align-items-center px-3 pt-3">
+                                            <div class="float-end ms-auto"
+                                                 id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}op" hidden>
+                                                <a href="#" class="option-dots" data-bs-toggle="dropdown"
+                                                   aria-haspopup="true"
+                                                   aria-expanded="false"><i class="fe fe-more-vertical"></i></a>
+                                                <div class="dropdown-menu dropdown-menu-start folder-options">
+                                                    <button href="#"
+                                                            class="dropdown-item active-btnquerycontroller"
+                                                            data-id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}"
+                                                            data-sn="{{ con.f_ControllerSN }}"
+                                                            data-doorno="{{ con.f_DoorNO }}"
+                                                            data-name="{{ con.f_DoorName }}"
+                                                    ><i class="typcn typcn-spanner">检测控制器</i></button>
+                                                    <button href="#"
+                                                            class="dropdown-item active-btnadjusttime"
+                                                            data-id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}"
+                                                            data-sn="{{ con.f_ControllerSN }}"
+                                                            data-doorno="{{ con.f_DoorNO }}"
+                                                            data-name="{{ con.f_DoorName }}"
+                                                    ><i class="typcn typcn-stopwatch">校准时钟</i></button>
+                                                    <button href="#"
+                                                            class="dropdown-item active-btnopendoor"
+                                                            data-id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}"
+                                                            data-sn="{{ con.f_ControllerSN }}"
+                                                            data-doorno="{{ con.f_DoorNO }}"
+                                                            data-name="{{ con.f_DoorName }}"
+                                                    ><i class="typcn typcn-lock-open">远程开门</i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="card-body pt-0 text-center">
+                                            <div class="door-icon">
+                                                <img src="static/wgcomm/images/pConsole_Door_Unknown.png" alt="img"
+                                                     class="br-7" id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}img">
+                                            </div>
+                                            <div style="padding-top: 8px">
+                                                <h6 class="mb-1 font-weight-semibold">{{ con.f_DoorName }}</h6>
+                                            </div>
+                                            <span class="text-muted fs-11"
+                                                  id="{{ con.f_ControllerSN }}-{{ con.f_DoorNO }}">未接入</span>
+                                            <div class="text-start  fs-11" id="chkinfo{{ con.f_DoorName }}">
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <!--ROW CLOSED-->
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}

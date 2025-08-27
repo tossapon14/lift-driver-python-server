@@ -1,0 +1,4 @@
+run Docker Desktop.exe
+docker build -t vw3000 . 
+docker run -d --name vw3000a -p 61005:61005/udp -p 1883:1883 -p 61005:61005 -p 61080:61080 -p 61081:61081 -p 61085:61085 vw3000
+http://localhost:61085/ 

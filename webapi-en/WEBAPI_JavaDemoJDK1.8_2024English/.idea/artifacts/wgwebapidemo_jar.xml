@@ -1,0 +1,12 @@
+<component name="ArtifactManager">
+  <artifact type="jar" name="wgwebapidemo:jar">
+    <output-path>$PROJECT_DIR$/out/artifacts/wgwebapidemo_jar</output-path>
+    <root id="archive" name="wgwebapidemo.jar">
+      <element id="module-output" name="wgwebapidemo" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/lib/jackson-core-2.13.0-rc2.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/lib/nv-websocket-client-2.14.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/lib/jackson-databind-2.13.2.2.jar" path-in-jar="/" />
+      <element id="extracted-dir" path="$PROJECT_DIR$/lib/jackson-annotations-2.13.0-rc2.jar" path-in-jar="/" />
+    </root>
+  </artifact>
+</component>

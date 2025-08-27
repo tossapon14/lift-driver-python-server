@@ -1,0 +1,83 @@
+{% extends 'wgcomm/base.html' %}
+
+{% block title %}
+    Add Department
+{% endblock %}
+
+{% block main_content %}
+    <!--app-content open-->
+    <div class="app-content main-content mt-0">
+        <div class="side-app">
+            <!-- CONTAINER -->
+            <div class="main-container container-fluid">
+
+                <!-- PAGE-HEADER -->
+                <div class="page-header">
+                    <div>
+                        <h1 class="page-title">Add Department</h1>
+                    </div>
+                    <div class="ms-auto pageheader-btn">
+                        <ol class="breadcrumb">
+                            <li class="breadcrumb-item">Configuration</li>
+                            <li class="breadcrumb-item"><a href="javascript:void(0);">Department</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Add</li>
+                        </ol>
+                    </div>
+                </div>
+                <!-- PAGE-HEADER END -->
+                {% with messages = get_flashed_messages() %}
+                    {% if messages %}
+                        <div class="form-group">
+                            <ul>
+                                {% for message in messages %}
+                                    <li class="text-danger">{{ message }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    {% endif %}
+                {% endwith %}
+                <!--ROW OPENED-->
+                <div class="row">
+                    <div class="col-lg-12 col-md-12">
+                        <div class="card">
+                            <form action="{{ url_for('wgcomm.web_department_add') }}" method="post">
+                                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                                {{ wgform._csrf }}
+                                <div class="card-header border-bottom">
+                                    <h4 class="mb-0">Department Information</h4>
+                                </div>
+                                <div class="card-body">
+                                    <div class="form-group">
+                                        {{ wgform.f_GroupNO.label }}
+                                        {{ wgform.f_GroupNO( class="form-control") }}
+                                    </div>
+                                    <div class="form-group">
+                                        {{ wgform.f_GroupName.label }}
+                                        {{ wgform.f_GroupName( class="form-control") }}
+                                    </div>
+                                </div>
+
+                                <div class="row p-5">
+                                    <div class="btn-list text-end">
+                                        <button id="submitcancel" name="submitcancel" class="btn btn-outline-danger"
+                                                type="submit" value="Cancel">
+                                            <i class="fe fe-x-circle"></i>
+                                            Cancel
+                                        </button>
+                                        <button id="submitsave" name="submitsave" class="btn btn-primary" type="submit"
+                                                value="Save">
+                                            <i class="fe fe-check-circle"></i>
+                                            Save
+                                        </button>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!--ROW CLOSED-->
+            </div>
+        </div>
+    </div>
+    <!-- CONTAINER CLOSED -->
+{% endblock %}
